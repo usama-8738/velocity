@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "velocity"
+version = "0.1.0"
+description = "Velocity media acquisition core engine"
+authors = [{ name = "Velocity Developers" }]
+license = { text = "Proprietary" }
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Environment :: Console",
+    "License :: Other/Proprietary License",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+]
+dependencies = [
+    "yt-dlp>=2024.3",
+    "ffmpeg-python>=0.2.0",
+    "pydantic>=2.6",
+    "rich>=13.7",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+[project.scripts]
+velocity = "main:main"
+
+[project.urls]
+homepage = "https://example.com/velocity"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["*"]
+namespaces = false
+
+[tool.ruff]
+line-length = 100
